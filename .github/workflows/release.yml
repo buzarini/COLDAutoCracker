@@ -1,0 +1,90 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (Windows x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller customtkinter requests pywin32 tkinterdnd2
+
+      - name: Build executable with PyInstaller
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed `
+            --name COLDAutoCracker `
+            --icon=steam.ico `
+            --collect-all customtkinter `
+            --collect-all tkinterdnd2 `
+            --hidden-import win32api `
+            --hidden-import win32con `
+            cold_auto_cracker.py
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/COLDAutoCracker.exe")) {
+            Write-Error "COLDAutoCracker.exe was not produced by PyInstaller"
+            exit 1
+          }
+
+      - name: Package ZIP asset
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $zip = "COLDAutoCracker-$env:TAG-win-x64.zip"
+          Compress-Archive -Path "dist/COLDAutoCracker.exe" -DestinationPath $zip -Force
+          Write-Host "Created asset: $zip"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: COLDAutoCracker-${{ github.ref_name }}-win-x64
+          path: "COLDAutoCracker-*.zip"
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    # Only create a release when triggered by a tag push (not manual runs)
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - name: Download asset
+        uses: actions/download-artifact@v8
+        with:
+          name: COLDAutoCracker-${{ github.ref_name }}-win-x64
+          path: release-assets
+
+      - name: Create release and upload asset
+        uses: softprops/action-gh-release@v3
+        with:
+          files: release-assets/*.zip
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
