@@ -1,7 +1,7 @@
 import os
 import traceback
 
-VERSION = "1.0"
+VERSION = "1.0.1"
 APP_TITLE = "COLDAutoCracker"
 
 try:
@@ -45,7 +45,7 @@ try:
     PROXY_X86_URL = "https://github.com/denuvosanctuary/coldloader-proxy/releases/latest/download/coldloader-proxy-x86.zip"
     LOADER_X64_URL = "https://github.com/denuvosanctuary/coldloader/releases/latest/download/coldloader-release-x64.zip"
     LOADER_X86_URL = "https://github.com/denuvosanctuary/coldloader/releases/latest/download/coldloader-release-x86.zip"
-    GBE_URL = "https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release.7z"
+    GBE_URL = "https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release-vs26.7z"
     GSE_URL = "https://github.com/alex47exe/gse_fork_tools/releases/latest/download/gen_emu_cfg-Windows-Release.7z"
 
     # ─── THEME ─────────────────────────────────────────────────────────────────
@@ -648,7 +648,7 @@ try:
                 ("coldloader-proxy-x86.zip", PROXY_X86_URL),
                 ("coldloader-release-x64.zip", LOADER_X64_URL),
                 ("coldloader-release-x86.zip", LOADER_X86_URL),
-                ("emu-win-release.7z", GBE_URL),
+                ("emu-win-release-vs26.7z", GBE_URL),
                 ("gen_emu_cfg-Windows-Release.7z", GSE_URL),
             ]
             failed = []
@@ -698,7 +698,7 @@ try:
 
             # ── [4/5] gbe_fork (steamclient_experimental) + gse_fork ──────────
             gbe_extract = os.path.join(temp_dir, "gbe")
-            gbe_ok = self._extract7z(sz, os.path.join(temp_dir, "emu-win-release.7z"),
+            gbe_ok = self._extract7z(sz, os.path.join(temp_dir, "emu-win-release-vs26.7z"),
                                      gbe_extract, ["-xr!*.exe"])
             gbe_targets = [
                 (os.path.join("release", "steamclient_experimental", "GameOverlayRenderer.dll"),
@@ -720,9 +720,9 @@ try:
                         place_file(src, os.path.join(cwd, rel_dst), dst_name)
                         subs4.append((f"{dst_name} → {rel_dst}", True))
                     else:
-                        subs4.append((f"{dst_name} not found in emu-win-release.7z", False))
+                        subs4.append((f"{dst_name} not found in emu-win-release-vs26.7z", False))
             else:
-                subs4.append(("emu-win-release.7z extraction failed", False))
+                subs4.append(("emu-win-release-vs26.7z extraction failed", False))
 
             gse_extract = os.path.join(temp_dir, "gse")
             gse_ok = self._extract7z(sz, os.path.join(temp_dir, "gen_emu_cfg-Windows-Release.7z"),
