@@ -1,7 +1,7 @@
 import os
 import traceback
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 APP_TITLE = "COLDAutoCracker"
 
 try:
@@ -46,7 +46,7 @@ try:
     LOADER_X64_URL = "https://github.com/denuvosanctuary/coldloader/releases/latest/download/coldloader-release-x64.zip"
     LOADER_X86_URL = "https://github.com/denuvosanctuary/coldloader/releases/latest/download/coldloader-release-x86.zip"
     GBE_URL = "https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release-vs26.7z"
-    GSE_URL = "https://github.com/alex47exe/gse_fork_tools/releases/latest/download/gen_emu_cfg-Windows-Release.7z"
+    GSE_URL = "https://github.com/alex47exe/gse_fork_tools/releases/latest/download/generate_emu_config-win-x64.zip"
 
     # ─── THEME ─────────────────────────────────────────────────────────────────
     ctk.set_appearance_mode("dark")
@@ -649,7 +649,7 @@ try:
                 ("coldloader-release-x64.zip", LOADER_X64_URL),
                 ("coldloader-release-x86.zip", LOADER_X86_URL),
                 ("emu-win-release-vs26.7z", GBE_URL),
-                ("gen_emu_cfg-Windows-Release.7z", GSE_URL),
+                ("generate_emu_config-win-x64.zip", GSE_URL),
             ]
             failed = []
             for fname, url in archives:
@@ -725,7 +725,7 @@ try:
                 subs4.append(("emu-win-release-vs26.7z extraction failed", False))
 
             gse_extract = os.path.join(temp_dir, "gse")
-            gse_ok = self._extract7z(sz, os.path.join(temp_dir, "gen_emu_cfg-Windows-Release.7z"),
+            gse_ok = self._extract7z(sz, os.path.join(temp_dir, "generate_emu_config-win-x64.zip"),
                                      gse_extract)
             gse_target = os.path.join(steam_dir, "generate_emu_config")
             if gse_ok:
@@ -743,7 +743,7 @@ try:
                 else:
                     subs4.append(("generate_emu_config folder not found in archive", False))
             else:
-                subs4.append(("gen_emu_cfg-Windows-Release.7z extraction failed", False))
+                subs4.append(("generate_emu_config-win-x64.zip extraction failed", False))
 
             step4_ok = all(o for _, o in subs4)
             self.after(0, lambda: self.log_step(4, total_steps,

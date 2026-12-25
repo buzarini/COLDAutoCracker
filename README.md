@@ -15,7 +15,7 @@ A one-click Windows tool that automates the setup of Steam emulators and coldloa
 
 ## How to Use
 
-1. Download the latest release from the [Releases](https://github.com/buzarini/COLDAutoCracker/releases) page and extract the ZIP.
+1. Download the latest release from the [Releases](https://github.com/buzarini/COLDAutoCracker/releases/latest) page and extract the ZIP.
 2. Run `COLDAutoCracker.exe`.
 3. Drag the game EXE into the window (or press **Browse**).
 4. Press **Download** (first run only) to fetch the emulator files.
